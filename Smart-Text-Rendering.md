@@ -52,12 +52,14 @@ A check specifies a condition to be run on the variable. If passed, its associat
 Conditions must always be terminated with ':'. Any text following it which precedes the final '@' will only be rendered if the condition is satisfied.
 
 The following conditions are available:
- - >n: If variable is greater than n
- - <n: If variable is less than n
- - ?n: If variable is equal to n
- - %n: If variable is divisible by n
- - &n: If variable is ends with n
- - !n: If variable is not equal to n
+```
+>n   //If variable is greater than n
+<n   //If variable is less than n
+?n   //If variable is equal to n
+%n   //If variable is divisible by n
+&n   //If variable is ends with n
+!n   //If variable is not equal to n
+```
 
 You may also chain together multiple conditions. In this case, all conditions must be for the text block to be rendered. The following example will pass if the variable is greater than 2 but less than 5:
 
