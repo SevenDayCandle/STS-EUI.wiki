@@ -6,7 +6,7 @@ When composing descriptions to be rendered with EUISmartText, you can use the fo
 
 ```
 #XY       //Change the text color of the word Y to the color X. This is identical to the basegame color rendering, but the following additional colors are supported:    #o (Orange), #i (Indigo), #k (Pink), #l (Lime)
-{#X Y}    //Change the text color of the entire text block Y to the color X. Unlike the previous notation, this formatting supports any number of words, as long as they are contained in the brackets. Additionally, if X is longer than one character, the color will be read as an RGBA color. If #X is omitted, the block will be colored Gold.
+{#X:Y}    //Change the text color of the entire text block Y to the color X. Unlike the previous notation, this formatting supports any number of words, as long as they are contained in the brackets. Additionally, if X is longer than one character, the color will be read as an RGBA color. If #X is omitted, the block will be colored Gold.
 [X]       //Render the icon for the EUITooltip with ID X (See Setting up Tooltips for Icon Rendering for more details)
 $X$       //Render the dynamic text block X (See Dynamic Text Blocks for more details)
 |         //Render a newline
