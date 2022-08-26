@@ -7,7 +7,7 @@ This library reads Effekseer animations exported with the .efk format. In Effeks
 To start an animation, call STSEffekseerManager.Play. This should ideally be done in an AbstractGameEffect when it is first created:
 ```
         Vector2 position = new Vector2(x,y); // Coordinates to play your effect at
-        Vector3 rotation = new Vector3(0,0,0); // How much the animation should be rotated
+        Vector3 rotation = new Vector3(0,0,0); // How much the animation should be rotated. Note that these coordinates should be given in radians, not degrees
         String key; // Internal path to your .efk animation
         int handle = STSEffekseerManager.Play(key, position, rotation);
 ```
