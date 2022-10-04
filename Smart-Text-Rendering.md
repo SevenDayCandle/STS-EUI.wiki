@@ -1,5 +1,23 @@
 Compendium Filters provides a customized module for writing smart text, located in EUISmartText. This library can be used to render colored text, icons, and dynamically formatted text in a variety of places, such as power descriptions and FTUEs.
 
+# Using EUISmartText
+
+To write text with EUISmartText, call the following command:
+```
+EUISmartText.Write(sb, BitmapFont font, String text, float x, float y, float lineWidth, float lineSpacing, Color baseColor, boolean applyFontScaling)
+```
+
+Parameters:
+- `sb` (SpriteBatch): Spritebatch used to render the text
+- `font` (BitMapFont): Font used to render the text
+- `text` (String): Text you are rendering
+- `x` (float): X-coordinate at which to start rendering
+- `y` (float): Y-coordinate at which to start rendering
+- `lineWidth` (float, optional): The text cannot be wider than the specified number of pixels (overflowing text will be placed on the next line). If omitted, there is no horizontal limit
+- `lineSpacing` (float, optional): Spacing in pixels between text lines. If omitted, this is set to the current height of the font being used
+- `baseColor` (Color, optional): LibGDX color that defines the color of the text. If omitted, this is set to WHITE
+- `applyFontScaling` (boolean, optional): If true, icons rendered with this function will use the same scale as the font. Defaults to false
+
 # Special Semantics
 
 When composing descriptions to be rendered with EUISmartText, you can use the following notation to modify the visual output:
