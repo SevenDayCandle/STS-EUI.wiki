@@ -1,3 +1,3 @@
 Welcome to the STS-ExtendedUI wiki!
 
-This wiki provides instructions for modders on how to incorporate Effekseer effects and custom additions to the card pool and card filter screens.
+This wiki provides instructions for modders on how to utilize the various API components of this mod in their own mods.
