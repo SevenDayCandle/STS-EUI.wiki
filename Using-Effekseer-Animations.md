@@ -19,17 +19,6 @@ This call returns an Effekseer handle that you can use to check on the status of
             }
     }
 ```
-To render your animation, call:
-```
-    public void render(SpriteBatch sb)
-    {
-        STSEffekseerManager.Render(sb);
-
-        // The following call below will render the animation colored Red
-        Color color = Color.RED;
-        STSEffekseerManager.RenderColorized(sb, colorizeColor);
-    }
-```
 
 **Other Rendering Utilities**
 
