@@ -1,6 +1,10 @@
+## Using Effekseer
+
 **Setting up your animations**
 
-This library reads Effekseer animations exported with the .efk format. In Effekseer 1.62, you can create .efk files by using the Files -> Export -> Default Format command. Any images or subfolders that the effect needs to load must be in the same folder as your .efk file.
+This library reads Effekseer animations exported with the .efk format. In the Effekseer tool, you can create .efk files by using the Files -> Export -> Default Format command. Any images or subfolders that the effect needs to load must be in the same folder as your .efk file.
+
+The tool, as well as more detailed tutorials on creating animations, can be found here: https://effekseer.github.io/en/
 
 **Animations**
 
@@ -19,3 +23,7 @@ This call returns an Effekseer handle that you can use to check on the status of
             }
     }
 ```
+
+## Other Effekseer Functions
+
+`STSEffekseerManager.Stop(int key)`: Stop the animation with the handle 'key'
