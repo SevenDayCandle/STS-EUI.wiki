@@ -14,6 +14,7 @@ To start an animation, call STSEffekseerManager.Play. This should ideally be don
         Vector3 rotation = new Vector3(0,0,0); // How much the animation should be rotated. Note that these coordinates should be given in radians, not degrees
         String key; // Internal path to your .efk animation
         int handle = STSEffekseerManager.Play(key, position, rotation);
+        STSEffekseerManager.Register(key) // Register your resource with the debug menu to play it ad-hoc later on
 ```
 This call returns an Effekseer handle that you can use to check on the status of the animation or modify its parameters. The following command below executes a command when your animation finishes. 
 ```
