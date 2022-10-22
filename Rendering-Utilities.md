@@ -1,4 +1,4 @@
-# Rendering with Shaders
+## Rendering with Shaders
 
 ```
     public void render(SpriteBatch sb)
