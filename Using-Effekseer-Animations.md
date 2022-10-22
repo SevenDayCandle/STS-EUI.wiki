@@ -26,4 +26,5 @@ This call returns an Effekseer handle that you can use to check on the status of
 
 ## Other Effekseer Functions
 
-`STSEffekseerManager.Stop(int key)`: Stop the animation with the handle 'key'
+- `STSEffekseerManager.SetPosition(int x, int y)`: Change the position of an existing animation to the coordinates (x,y)
+- `STSEffekseerManager.Stop(int key)`: Stop the animation with the handle 'key'
