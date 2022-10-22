@@ -26,7 +26,7 @@ This call returns an Effekseer handle that you can use to check on the status of
 
 ## Other Effekseer Functions
 
-- `STSEffekseerManager.Register(String path)`: Add the Effekseer file at the specified path to the debug menu. This menu can be accessed by enabling the ImGUI overlay (Shift + E when MTS is run with the --imgui command)
+- `STSEffekseerManager.Register(String path)`: Add the Effekseer file at the specified path to the debug menu. This menu can be accessed by enabling the ImGUI overlay (Shift + E when MTS is run with the --imgui command), and it allows you to play your registering effects at any time.
 - `STSEffekseerManager.Modify(int key, Vector2 position, Vector3 rotation, Vector3 scale, float[] color)`: Change the properties of the animation with the handle 'key'.
   - Vector2 and Vector3 are LibGDX classes
   - float[] MUST be an array of size 4, where the values correspond to the color's R, G, B, and A value in the range of 0-255
