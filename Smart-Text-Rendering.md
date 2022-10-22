@@ -34,12 +34,20 @@ $X$       //Render the dynamic text block X (See Dynamic Text Blocks for more de
 
 # Setting up Tooltips for Icon Rendering
 
-To render a EUITooltip with Smart Text, it must have been registered with an ID and it must have an icon associated with it. Below is an example on how to do this:
+To render a EUITooltip with Smart Text, it must have been registered with an ID and it must have an icon associated with it. Register a Tooltip with the following command:
+
+`EUITooltip.RegisterID(id,tooltip)`
+
+Parameters:
+- `id` (String): The tooltip ID. Ensure it is unique or it will override whatever tooltip was registered beforehand
+- `tooltip` (EUITooltip): The Tooltip object to register
+
+Below is an example on how to do this:
 
 ```
-EUITooltip myTooltip = new EUITooltip(title, description);
+EUITooltip myTooltip = new EUITooltip("Yay", "Something");
 myTooltip.SetIcon(StSLib.BADGE_RETAIN); // You can use any Texture
-EUITooltip.RegisterID(X,myTooltip); // X is the tooltip ID. Ensure it is unique or it will override whatever tooltip was registered beforehand
+EUITooltip.RegisterID("Yay",myTooltip);
 ``` 
 
 
