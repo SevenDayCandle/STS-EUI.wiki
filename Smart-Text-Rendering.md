@@ -1,4 +1,4 @@
-Compendium Filters provides a customized module for writing smart text, located in EUISmartText. This library can be used to render colored text, icons, and dynamically formatted text in a variety of places, such as power descriptions and FTUEs.
+EUI provides a customized module for writing smart text, located in EUISmartText. This library can be used to render colored text, icons, and dynamically formatted text in a variety of places, such as power descriptions and FTUEs.
 
 # Using EUISmartText
 
