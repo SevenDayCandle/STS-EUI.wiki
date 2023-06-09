@@ -39,7 +39,7 @@ reset | --- | Reset all your filters to their default values
 Since CustomFilterModule extends IUIElement, you will also need to implement the methods in that interface.
 
 # CustomPoolModule
-Each of the three types of CustomFilterModule (CustomCardPoolModule, CustomPotionPoolModule, CustomRelicPoolModule) allows you to add additional UI elements to their respective mid-run pool menus. Your module must implement the methods shown below:
+Each of the three types of CustomFilterModule (CustomCardPoolModule, CustomPotionPoolModule, CustomRelicPoolModule) allows you to add additional UI elements to their respective library and mid-run pool menus. Your module must implement the methods shown below:
 
 
 Name | Parameters | Description
@@ -48,3 +48,5 @@ open | `items` (ArrayList<? extends T>), `color` (AbstractCard.CardColor), `payl
 onClose | --- | Called when the respective pool screen is closed
 
 Since CustomPoolModule extends IUIElement, you will also need to implement the methods in that interface.
+
+Since this class can be accessed both inside a run (through the pool screen) and out of it (through the library), you should avoid making explicit references to objects in AbstractDungeon or CardCrawlGame.mainMenuScreen without checking to see if you are in a run first via `EUIGameUtils.inGame()`.
