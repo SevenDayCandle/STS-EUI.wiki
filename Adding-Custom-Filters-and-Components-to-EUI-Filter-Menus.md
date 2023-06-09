@@ -37,3 +37,14 @@ initializeSelection | `items` (Collection<? extends T>) | Initializes your filte
 reset | --- | Reset all your filters to their default values
 
 Since CustomFilterModule extends IUIElement, you will also need to implement the methods in that interface.
+
+# CustomPoolModule
+Each of the three types of CustomFilterModule (CustomCardPoolModule, CustomPotionPoolModule, CustomRelicPoolModule) allows you to add additional UI elements to their respective mid-run pool menus. Your module must implement the methods shown below:
+
+
+Name | Parameters | Description
+--- | --- | ---
+open | `items` (ArrayList<? extends T>), `color` (AbstractCard.CardColor), `payload` (Object) | Initializes your module with the items currently present on-screen
+onClose | --- | Called when the respective pool screen is closed
+
+Like CustomFilterModule, CustomPoolModule extends IUIElement.
