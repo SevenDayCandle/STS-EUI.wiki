@@ -44,7 +44,7 @@ Each of the three types of CustomFilterModule (CustomCardPoolModule, CustomPotio
 
 Name | Parameters | Description
 --- | --- | ---
-open | `items` (ArrayList<? extends T>), `color` (AbstractCard.CardColor), `payload` (Object) | Initializes your module with the items currently present on-screen
+open | `items` (ArrayList<? extends T>), `color` (AbstractCard.CardColor), `payload` (Object) | Initializes your module with the items currently present on-screen. The `payload` parameter can be set when opening this module manually (e.g. setting a flag to avoid infinitely-recursing calls to your module)
 onClose | --- | Called when the respective pool screen is closed
 
-Like CustomFilterModule, CustomPoolModule extends IUIElement.
+Since CustomPoolModule extends IUIElement, you will also need to implement the methods in that interface.
