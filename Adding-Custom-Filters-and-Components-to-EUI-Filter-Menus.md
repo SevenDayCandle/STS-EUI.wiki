@@ -1,3 +1,5 @@
+# Registering Components
+
 EUI provides a number of hooks to register modules that can customize the card pool, filters, and card library screens.
 
 Name | Parameters | Description
@@ -21,3 +23,17 @@ EUI.setCustomPotionFilter| `color` (AbstractCard.CardColor), `element` (CustomPo
 EUI.setCustomPotionPoolModule| `color` (AbstractCard.CardColor), `element` (CustomPotionPoolModule) | Add a potion pool module to be shown on the filters menu when playing as a character with that card color
 EUI.setCustomRelicFilter| `color` (AbstractCard.CardColor), `element` (CustomRelicFilterModule) | Add a relic filter module to be shown on the filters menu when playing as a character with that card color
 EUI.setCustomRelicPoolModule| `color` (AbstractCard.CardColor), `element` (CustomRelicPoolModule) | Add a relic pool module to be shown on the filters menu when playing as a character with that card color
+
+# CustomFilterModule
+
+Each of the three types of CustomFilterModule (CustomCardFilterModule, CustomPotionFilterModule, CustomRelicFilterModule) allows you to add additional filtering mechanisms to their respective filter menus. Your filter module must implement the methods shown below:
+
+Name | Parameters | Description
+--- | --- | ---
+isEmpty | --- | Should return true when all of the filters defined in this module are inactive
+isHovered | --- | Should return true if any of the UI elements in this module are hovered
+isItemValid | `c` (T) | Determines whether an item passes the filters defined in your module
+initializeSelection | `items` (Collection<? extends T>) | Initializes your filters and their available options depending on the possible items on the screen
+reset | --- | Reset all your filters to their default values
+
+Since CustomFilterModule extends IUIElement, you will also need to implement the methods in that interface.
