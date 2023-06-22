@@ -4,7 +4,7 @@ EUI provides a customized module for writing smart text, located in EUISmartText
 
 To write text with EUISmartText, call the following command:
 ```
-EUISmartText.Write(sb, BitmapFont font, String text, float x, float y, float lineWidth, float lineSpacing, Color baseColor, boolean applyFontScaling)
+EUISmartText.write(sb, BitmapFont font, String text, float x, float y, float lineWidth, float lineSpacing, Color baseColor, boolean applyFontScaling)
 ```
 
 Parameters:
