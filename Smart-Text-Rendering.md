@@ -22,7 +22,7 @@ Parameters:
 
 When composing descriptions to be rendered with EUISmartText, you can use the following notation to modify the visual output:
 
-- `#XY`       Change the text color of the word Y to the color X. This is identical to the basegame color rendering, but the following additional colors - `are supported:    #o (Orange), #i (Indigo), #k (Pink), #l (Lime)
+- `#XY`       Change the text color of the word Y to the color X. This is identical to the basegame color rendering, but the following additional colors are supported:    #o (Orange), #i (Indigo), #k (Pink), #l (Lime)
 - `{#X:Y}`    Change the text color of the entire text block Y to the color X. Unlike the previous notation, this formatting supports any number of words, as long as they are contained in the brackets. Additionally, if X is longer than one character, the color will be read as an RGBA color. If #X is omitted, the block will be colored Gold.
 - `[X]`       Render the icon for the EUITooltip with ID X (See Setting up Tooltips for Icon Rendering for more details)
 - `$X$`       Render the dynamic text block X (See Dynamic Text Blocks for more details)
@@ -34,7 +34,7 @@ When composing descriptions to be rendered with EUISmartText, you can use the fo
 
 To render a EUITooltip with Smart Text, it must have been registered with an ID and it must have an icon associated with it. Register a Tooltip with the following command:
 
-`EUITooltip.RegisterID(id,tooltip)`
+`EUITooltip.registerID(id,tooltip)`
 
 Parameters:
 - `id` (String): The tooltip ID. Ensure it is unique or it will override whatever tooltip was registered beforehand
@@ -44,8 +44,8 @@ Below is an example on how to do this:
 
 ```
 EUITooltip myTooltip = new EUITooltip("Yay", "Something");
-myTooltip.SetIcon(StSLib.BADGE_RETAIN); // You can use any Texture
-EUITooltip.RegisterID("Yay",myTooltip);
+myTooltip.setIcon(StSLib.BADGE_RETAIN); // You can use any Texture
+EUITooltip.registerID("Yay",myTooltip);
 ``` 
 
 
