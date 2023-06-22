@@ -55,7 +55,7 @@ This feature is largely based off of the Dynamic Text Blocks feature for cards i
 
 - Blocks start and end with $
 - Checks start and end with @
-- The variable section accepts any arbitrary integer, which should be passed in via formatting (i.e. JavaUtils.Format)
+- The variable section accepts any arbitrary integer, which should be passed in via formatting (i.e. EUIUtils.format)
 
 The basic syntax of an EUI Dynamic Text Block looks like this:
 
