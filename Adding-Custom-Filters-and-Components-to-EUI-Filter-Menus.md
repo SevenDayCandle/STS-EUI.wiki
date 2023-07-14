@@ -28,7 +28,7 @@ EUI.setCustomRelicPoolModule| `color` (AbstractCard.CardColor), `element` (Custo
 
 # CustomFilterModule
 
-CustomFilterModule<T> (and its subclass for AbstractCard, CustomFilterCardModule) allows you to add additional filtering mechanisms to their respective filter menus. Your filter module must implement the methods shown below:
+CustomFilterModule<T> (and its subclass for AbstractCard, CustomCardFilterModule) allows you to add additional filtering mechanisms to their respective filter menus. Your filter module must implement the methods shown below:
 
 Name | Parameters | Description
 --- | --- | ---
@@ -41,7 +41,7 @@ reset | --- | Reset all your filters to their default values
 Since CustomFilterModule extends IUIElement, you will also need to implement the methods in that interface.
 
 # CustomPoolModule
-CustomFilterModule<T> allows you to add additional UI elements to their respective library and mid-run pool menus. Your module must implement the methods shown below:
+CustomPoolModule<T> (and its subclass for AbstractCard, CustomCardPoolModule) allows you to add additional UI elements to their respective library and mid-run pool menus. Your module must implement the methods shown below:
 
 
 Name | Parameters | Description
