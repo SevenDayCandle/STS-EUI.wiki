@@ -24,3 +24,5 @@ Name | Parameters | Return Value | Description
 DEUICombo (Constructor) | `id` (String), `items` (ArrayList<T>) , `stringFunc` (FuncT1<String, T>) | DEUICombo | Sets up a combo list with the specified items. Labels in the list are determined by `stringFunc`.
 get | | `T` | Returns the item selected in this combo
 render | `onClick` (ActionT0) | `void` | Triggers the callback specified by `onClick` if the button is clicked
+
+_TODO: Describe more components_
