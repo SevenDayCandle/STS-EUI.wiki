@@ -77,7 +77,7 @@ Name | Type | Description
 canDismiss | boolean | If true, you can also progress this tooltip simply by clicking anywhere on the screen
 linkedImage | EUIImage | If set, this image component will flash when this tooltip is 
 
-# Rendering Tutorials
+## Rendering Tutorials
 
 EUITourTooltips are queued with their own class's queueTutorial methods instead of EUITooltip's queueTooltip methods.
 
@@ -94,6 +94,15 @@ queueTutorial | `screen` MainMenuScreen.CurScreen, `tooltip` (EUITourTooltip[]) 
 queueTutorial | `screen` MainMenuScreen.CurScreen, `tooltips` (Iterable<? extends EUITourTooltip>) | Variant of the run screen method for main menu screens
 
 EUITourTooltips are rendered on a first-come, first-serve basis.
+
+## Utility Methods
+
+Name | Parameters | Return Value | Description
+--- | --- | --- | ---
+clearTutorialQueue |  | void | Remove all queued tour steps
+getNext |  | EUITourTooltip | Get the current EUITourTooltip to be rendered
+hasTutorial | `tip` (EUITourTooltip) | boolean | Returns true if the given tip is queued for rendering
+isQueueEmpty | | boolean | Returns true if are no tutorials being rendered
 
 ## TourProvider
 
