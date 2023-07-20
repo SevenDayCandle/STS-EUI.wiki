@@ -61,6 +61,48 @@ Name | Parameters | Description
 EUIKeywordTooltip.findByID | `id` (String) | Returns the EUIKeywordTooltip with the given id
 EUIKeywordTooltip.findByName | `name` (String) | Returns the EUIKeywordTooltip matching the given name. These names are pulled from the `NAMES` property of the keyword that was used to create this tooltip, and should be in lowercase.
 
+# EUITourTooltip
+
+EUITourTooltip can be used to implement steps in "tour"-styled tutorials, where various UI elements are highlighted and explained in succession. Each "step" of the tutorial is configured to progress with a specific event defined in that step's constructor:
+
+Name | Parameters | Description
+--- | --- | ---
+EUITourTooltip | `waitOnHitbox` (Hitbox), `title` (String), `description` (String) | Creates a EUITourTooltip with the given title and description, which progresses when clicking on the specified Hitbox.
+EUITourTooltip | `waitOnAction` (Class<? extends AbstractGameAction>), `title` (String), `description` (String) | Creates a EUITourTooltip with the given title and description, which progresses when AbstractDungeon.actionManager.currentAction's type matches that of waitOnAction.
+EUITourTooltip | `provider` (TourProvider), `title` (String), `description` (String) | Creates a EUITourTooltip with the given title and description, which progresses through a custom condition specified by `provider`.
+
+EUITourTooltip has additional fields to customize its appearance and behavior
+
+Name | Type | Description
+canDismiss | boolean | If true, you can also progress this tooltip simply by clicking anywhere on the screen
+linkedImage | EUIImage | If set, this image component will flash when this tooltip is 
+
+# Rendering Tutorials
+
+EUITourTooltips are queued with their own class's queueTutorial methods instead of EUITooltip's queueTooltip methods.
+
+Name | Parameters | Description
+--- | --- | ---
+queueTutorial | `tooltip` (EUITourTooltip) | Adds this tooltip to the back of the tour queue.
+queueTutorial | `tooltip` (EUITourTooltip[]) | Adds the specified tooltips to the back of the tour queue in the order of the original array.
+queueTutorial | `tooltips` (Iterable<? extends EUITourTooltip>) | Adds the specified tooltips to the back of the tour queue in the order that the iterator spits them out in.
+queueTutorial | `screen` AbstractDungeon.CurrentScreen, `tooltip` (EUITourTooltip) | Adds this tooltip to the back of the tour queue, to be rendered and progressed only if the specified run screen is active
+queueTutorial | `screen` AbstractDungeon.CurrentScreen, `tooltip` (EUITourTooltip[]) | Adds the specified tooltips to the back of the tour queue in the order of the original array, to be rendered and progressed only if the specified run screen is active
+queueTutorial | `screen` AbstractDungeon.CurrentScreen, `tooltips` (Iterable<? extends EUITourTooltip>) | Adds the specified tooltips to the back of the tour queue in the order that the iterator spits them out in, to be rendered and progressed only if the specified run screen is active
+queueTutorial | `screen` MainMenuScreen.CurScreen, `tooltip` (EUITourTooltip) | Variant of the run screen method for main menu screens
+queueTutorial | `screen` MainMenuScreen.CurScreen, `tooltip` (EUITourTooltip[]) | Variant of the run screen method for main menu screens
+queueTutorial | `screen` MainMenuScreen.CurScreen, `tooltips` (Iterable<? extends EUITourTooltip>) | Variant of the run screen method for main menu screens
+
+EUITourTooltips are rendered on a first-come, first-serve basis.
+
+## TourProvider
+
+TourProvider allows you to set up a custom event to determine when a EUITourTooltip should progress or not. It should implement the following method:
+
+Name | Parameters | Return Value | Description
+--- | --- | --- | ---
+isComplete |  | boolean | Whether the EUITourTooltip attached to this provider can progress or not.
+
 # Notes
 
 EUITooltips do NOT extend PowerTip. This means that you cannot store EUITooltips in existing lists that check for PowerTip or use them with base game tip rendering methods.
