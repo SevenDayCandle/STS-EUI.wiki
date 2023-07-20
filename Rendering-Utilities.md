@@ -2,11 +2,29 @@
 
 ## Blending Modes
 
-EUIRenderHelpers.BlendingMode is an enum of helpers that can be used to wrap rendering calls with specific blending styles.
+EUIRenderHelpers.BlendingMode is an enum of helpers that can be used to wrap rendering calls with specific blending styles. The following blending modes are currently available:
+- **Normal**
+- **NormalPreMultiplied**
+- **Glowing**
+- **GlowingPreMultiplied**
+- **Overlay**
+- **Multiply**
+- **Screen**
+- **Mask**
+- **MaskBlend**
 
 ## Shader Modes
 
-EUIRenderHelpers.BlendingMode is an enum of helpers that can be used call a batch of rendering calls with a specific shader.
+EUIRenderHelpers.BlendingMode is an enum of helpers that can be used call a batch of rendering calls with a specific shader. The following shaders are currently available:
+- **Normal**
+- **Grayscale**
+- **Invert**
+- **Sepia**
+- **Bright**
+- **Colorize**
+- **Glitch**
+- **Rainbow**
+- **RainbowVertical**
 
 ## Rendering with Modes
 
