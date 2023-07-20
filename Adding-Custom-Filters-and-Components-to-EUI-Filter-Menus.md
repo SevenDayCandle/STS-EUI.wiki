@@ -30,13 +30,13 @@ EUI.setCustomRelicPoolModule| `color` (AbstractCard.CardColor), `element` (Custo
 
 CustomFilterModule<T> (and its subclass for AbstractCard, CustomCardFilterModule) allows you to add additional filtering mechanisms to their respective filter menus. Your filter module must implement the methods shown below:
 
-Name | Parameters | Description
---- | --- | ---
-isEmpty | --- | Should return true when all of the filters defined in this module are inactive
-isHovered | --- | Should return true if any of the UI elements in this module are hovered
-isItemValid | `c` (T) | Determines whether an item passes the filters defined in your module
-initializeSelection | `items` (Collection<? extends T>) | Initializes your filters and their available options depending on the possible items on the screen
-reset | --- | Reset all your filters to their default values
+Name | Parameters | Return Value | Description
+--- | --- | --- | ---
+isEmpty | --- | `boolean` | Returns true when all of the filters defined in this module are inactive
+isHovered | --- | `boolean` | Returns true if any of the UI elements in this module are hovered
+isItemValid | `c` (T) | `boolean` | Determines whether an item passes the filters defined in your module
+initializeSelection | `items` (Collection<? extends T>) | `void` |  Initializes your filters and their available options depending on the possible items on the screen
+reset | --- | `void` | Reset all your filters to their default values
 
 Since CustomFilterModule extends IUIElement, you will also need to implement the methods in that interface.
 
@@ -44,10 +44,10 @@ Since CustomFilterModule extends IUIElement, you will also need to implement the
 CustomPoolModule<T> (and its subclass for AbstractCard, CustomCardPoolModule) allows you to add additional UI elements to their respective library and mid-run pool menus. Your module must implement the methods shown below:
 
 
-Name | Parameters | Description
---- | --- | ---
-open | `items` (ArrayList<? extends T>), `color` (AbstractCard.CardColor), `payload` (Object) | Initializes your module with the items currently present on-screen. The `payload` parameter can be set when opening this module manually (e.g. if you are using your module to change the items shown on screen, sending a flag through this parameter can help avoid infinitely-recursing calls to your module)
-onClose | --- | Called when the respective pool screen is closed
+Name | Parameters | Return Value | Description
+--- | --- | --- | ---
+open | `items` (ArrayList<? extends T>), `color` (AbstractCard.CardColor), `payload` (Object) | `void` | Initializes your module with the items currently present on-screen. The `payload` parameter can be set when opening this module manually (e.g. if you are using your module to change the items shown on screen, sending a flag through this parameter can help avoid infinitely-recursing calls to your module)
+onClose | --- | `void` | Called when the respective pool screen is closed
 
 Since CustomPoolModule extends IUIElement, you will also need to implement the methods in that interface.
 
