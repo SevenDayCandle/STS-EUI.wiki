@@ -36,7 +36,7 @@ Note that only the first call to queueTooltips in an update/render cycle will ge
 TooltipProvider is an interface that lets a AbstractCreature/AbstractCard/AbstractBlight/AbstractPotion/AbstractRelic control what tips are queued in their respective queueTooltips methods. It has the following methods
 
 Name | Parameters | Return Value | Description
---- | --- | ---
+--- | --- | --- | ---
 getTips |  | List<? extends EUITooltip> | List of EUITooltips that should be rendered with queueTooltips. To maximize performance, this list should be cached
 
 # EUIKeywordTooltip
