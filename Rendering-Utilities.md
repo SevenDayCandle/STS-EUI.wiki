@@ -5,3 +5,10 @@ EUIRenderHelpers.BlendingMode is an enum of helpers that can be used to wrap ren
 # Shader Modes
 
 EUIRenderHelpers.BlendingMode is an enum of helpers that can be used call a batch of rendering calls with a specific shader.
+
+Both enums sport the following methods to wrap rendering calls:
+
+Name | Parameters | Description
+--- | --- | ---
+draw | `sb` (SpriteBatch), `drawImpl` (ActionT1<SpriteBatch>) | Applies the blending mode or shader mode to the SpriteBatch calls specified by drawImpl. ActionT1<SpriteBatch> is a functional interface taking in a SpriteBatch.
+draw | `sb` (PolygonalSpriteBatch), `drawImpl` (ActionT1<PolygonalSpriteBatch>) | Applies the blending mode or shader mode to the PolygonalSpriteBatchcalls specified by drawImpl. ActionT1<PolygonalSpriteBatch> is a functional interface taking in a PolygonalSpriteBatch.
