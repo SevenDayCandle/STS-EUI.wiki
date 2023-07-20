@@ -15,6 +15,30 @@ There are a number of flavors of EUITooltip for more specialized needs
 
 # Rendering Tooltips
 
+To render EUITooltips on the screen, you should call one of the various tooltip queueing methods on EUITooltip in an update or render method. There are a number of variants available depending on your particular use case
+
+Name | Parameters | Description
+--- | --- | ---
+queueTooltip | `tooltip` (EUITooltip) | Queue the given tip for rendering at your mouse cursor's position
+queueTooltip | `tooltip` (EUITooltip), `x` (float), `y` (float) | Queue the given tip for rendering at the given x/y coordinates
+queueTooltips | `tooltips` (Collection<? extends EUITooltip>) | Queue the given tip collection for rendering at your mouse cursor's position
+queueTooltips | `tooltips` (Collection<? extends EUITooltip>), `x` (float), `y` (float) | Queue the given tip collection for rendering at the given x/y coordinatesposition
+queueTooltips | `creature` (AbstractCreature) | Queue tips derived from the target creature's intent and powers at that creature's position
+queueTooltips | `card` (AbstractCard) | Queue tips derived from the target card at that card's position
+queueTooltips | `blight` (AbstractBlight) | Queue tips derived from the target blight
+queueTooltips | `potion` (AbstractPotion) | Queue tips derived from the target potion
+queueTooltips | `relic` (AbstractRelic) | Queue tips derived from the target relic
+
+Note that only the first call to queueTooltips in an update/render cycle will get rendered. Tooltip rendering will occur AFTER CardCrawlGame's normal rendering cycle (i.e. it will always appear above other rendered elements unless that rendered element was rendered with EUI's priority or post-priority rendering methods).
+
+# TooltipProvider
+
+TooltipProvider is an interface that lets a AbstractCreature/AbstractCard/AbstractBlight/AbstractPotion/AbstractRelic control what tips are queued in their respective queueTooltips methods. It has the following methods
+
+Name | Parameters | Return Value | Description
+--- | --- | ---
+getTips |  | List<? extends EUITooltip> | List of EUITooltips that should be rendered with queueTooltips. To maximize performance, this list should be cached
+
 # EUIKeywordTooltip
 
 An EUIKeywordTooltip is generated for every keyword that gets registered through BaseMod. Every EUIKeywordTooltip is given an ID that matches the identifier that would be used in a card description to reference that keyword. For example, if your mod was called mymod and it introduced a keyword called Help Me, the ID of the generated EUIKeywordTooltip would be `mymod:Help_Me`. Base game keywords do not have prefixes (e.g. the ID for Vulnerable would simply be `Vulnerable`).
