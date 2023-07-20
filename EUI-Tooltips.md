@@ -33,11 +33,22 @@ Note that only the first call to queueTooltips in an update/render cycle will ge
 
 # TooltipProvider
 
-TooltipProvider is an interface that lets a AbstractCreature/AbstractCard/AbstractBlight/AbstractPotion/AbstractRelic control what tips are queued in their respective queueTooltips methods. It must implement the following method
+TooltipProvider is an interface that lets a AbstractCreature/AbstractCard/AbstractBlight/AbstractPotion/AbstractRelic control what tips are queued in their respective queueTooltips methods. It has the following methods:
 
 Name | Parameters | Return Value | Description
 --- | --- | --- | ---
-getTips |  | List<? extends EUITooltip> | List of EUITooltips that should be rendered with queueTooltips. To maximize performance, this list should be cached
+getTips |  | List<? extends EUITooltip> | List of EUITooltips associated with this object. To maximize performance, this list should be cached. **You are required to implement this.**
+getTipsForRender |  | List<? extends EUITooltip> | List of EUITooltips that should be rendered with queueTooltips. This defaults to getTips, but this may be customized if you wish to render additional tips in queueTooltips.
+
+## KeywordProvider
+
+KeywordProvider is a variant of TooltipProvider whose tooltips are guaranteed to be EUIKeywordTooltips.
+
+Name | Parameters | Return Value | Description
+--- | --- | --- | ---
+getTips |  | List<? extends EUIKeywordTooltip> | List of EUIKeywordTooltips associated with this object. To maximize performance, this list should be cached. **You are required to implement this.**
+getTipsForRender |  | List<? extends EUIKeywordTooltip> | List of EUIKeywordTooltips that should be rendered with queueTooltips. This defaults to getTips, but this may be customized if you wish to render additional tips in queueTooltips.
+getTipsForFilters |  | List<? extends EUIKeywordTooltip> | Used to determine what keywords are present on the object when filtering them with compendium filters. This defaults to getTips, but this may be customized if you wish to add or remove keywords from this object in the filter (e.g. removing the leading name tooltip from relics and potions)
 
 # EUIKeywordTooltip
 
