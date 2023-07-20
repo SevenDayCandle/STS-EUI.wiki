@@ -1,1 +1,1 @@
-TODO
+The extendedui.debug package contains Object representations of various ImGUI components included with ModTheSpire. Note that ImGUI must be enabled to make use of these components.
