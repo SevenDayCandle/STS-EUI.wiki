@@ -1,10 +1,14 @@
-# Blending Modes
+# Altering Rendering Calls
+
+## Blending Modes
 
 EUIRenderHelpers.BlendingMode is an enum of helpers that can be used to wrap rendering calls with specific blending styles.
 
-# Shader Modes
+## Shader Modes
 
 EUIRenderHelpers.BlendingMode is an enum of helpers that can be used call a batch of rendering calls with a specific shader.
+
+## Rendering with Modes
 
 Both enums sport the following methods to wrap rendering calls:
 
