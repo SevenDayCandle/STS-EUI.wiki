@@ -8,13 +8,19 @@ All DEUIBase objects take in an ID (String) parameter, which is used to identify
 
 ### DEUIButton
 
-DEUIButton is a wrapped around ImGUI.button
+DEUIButton is a wrapper around ImGUI.button
 
-Name | Parameters | Description
---- | --- | ---
-render | `onClick` (ActionT0) | Triggers the callback specified by `onClick` if the button is clicked
+Name | Parameters | Return Value | Description
+--- | --- | --- | ---
+render | `onClick` (ActionT0) | `void` | Triggers the callback specified by `onClick` if the button is clicked
 
-Name | Description | Rendering Callback
---- | --- | ---
-DEUIButton | Wrapper around ImGui.button | ActionT0
-DEUICombo | Wrapper around ImGui.beginCombo | ActionT0
+
+### DEUICombo
+
+DEUICombo is a wrapper around ImGUI.beginCombo
+
+Name | Parameters | Return Value | Description
+--- | --- | --- | ---
+DEUICombo (Constructor) | `id` (String), `items` (ArrayList<T>) , `stringFunc` (FuncT1<String, T>) | DEUICombo | Sets up a combo list with the specified items. Labels in the list are determined by `stringFunc`.
+get | | `T` | Returns the item selected in this combo
+render | `onClick` (ActionT0) | `void` | Triggers the callback specified by `onClick` if the button is clicked
