@@ -2,7 +2,7 @@
 
 EUITooltip is an alternative to the base game's PowerTip class for rendering tooltips. It offers a number of benefits over the original tip class:
 - Rendering is more efficient due to tooltip height being pre-calculated and cached, and due to usage of EUISmartText
-- EUISmartText offers additional text formatting functionality
+- EUISmartText offers additional text formatting functionality. See https://github.com/SevenDayCandle/STS-EUI/wiki/Smart-Text-Rendering
 
 # Types of EUITooltip
 
