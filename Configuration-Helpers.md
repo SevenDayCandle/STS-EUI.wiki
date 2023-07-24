@@ -1,3 +1,5 @@
+# STSConfigItem
+
 The STSConfigItem class is a wrapper around SpireConfig that caches values read from and written to its config, which ensures that the value of the config as seen in-game is consistent with the saved value.
 
 The constructor of a STSConfigItem takes two parameters:
@@ -12,7 +14,7 @@ get | --- | Returns the value read from this item, or defaultValue if no such va
 set | `value` (T) | Updates the value stored in this item, and writes that value to the config
 
 
-# Adding Listeners
+## Adding Listeners
 
 STSConfigListeners can be attached to STSConfigItems to trigger events whenever the value in that item is updated (i.e. when set() is called). This can be used to refresh game elements that had initialized themselves based on a prior configuration setting and that need to be updated to reflect the new setting. A STSConfigListener must implement the following method
 
