@@ -68,7 +68,7 @@ If you only plan to have your keywords rendered with EUI (i.e. via cards made wi
 Name | Parameters | Return Value | Description
 --- | --- | --- | ---
 EUI.registerKeywords| `keywords` (Map<String, EUIKeyword>) | ArrayList<EUIKeywordTooltip> | Registers a collection of keywords with EUI. Each entry in the map is given the ID specified by its key, and its value (an EUIKeyword object) contains the text that will be shown to the user.
-EUI.registerKeywords| `handle` (FileHandle) | EUIKeywordTooltip | Returns the EUIKeywordTooltip with the given id
+EUI.registerKeywords| `handle` (FileHandle) | ArrayList<EUIKeywordTooltip> | Calls the above method with a map read from an external file. This must be a JSON file with object keys that match that of the IDs that you wish to register each keyword with.
 
 EUIKeyword objects contain the following fields (all Strings):
 - NAME: (Required) The title of the keyword that is shown to the user
