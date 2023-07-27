@@ -52,14 +52,33 @@ getTipsForFilters |  | List<? extends EUIKeywordTooltip> | Used to determine wha
 
 # EUIKeywordTooltip
 
-An EUIKeywordTooltip is generated for every keyword that gets registered through BaseMod. Every EUIKeywordTooltip is given an ID that matches the identifier that would be used in a card description to reference that keyword. For example, if your mod was called mymod and it introduced a keyword called Help Me, the ID of the generated EUIKeywordTooltip would be `mymod:Help_Me`. Base game keywords do not have prefixes (e.g. the ID for Vulnerable would simply be `Vulnerable`).
+An EUIKeywordTooltip is generated for every keyword that gets registered through BaseMod. Every EUIKeywordTooltip is given an ID that matches the identifier that would be used in a card description to reference that keyword. For example, if your mod was called `mymod` and it introduced a keyword called `Help Me`, the ID of the generated EUIKeywordTooltip would be `mymod:Help_Me`. Base game keywords do not have prefixes (e.g. the ID for Vulnerable would simply be `Vulnerable`).
 
 To find a particular EUIKeywordTooltip, you can use one of two methods:
 
-Name | Parameters | Description
---- | --- | ---
-EUIKeywordTooltip.findByID | `id` (String) | Returns the EUIKeywordTooltip with the given id
-EUIKeywordTooltip.findByName | `name` (String) | Returns the EUIKeywordTooltip matching the given name. These names are pulled from the `NAMES` property of the keyword that was used to create this tooltip, and should be in lowercase.
+Name | Parameters | Return Value | Description
+--- | --- | --- | ---
+EUIKeywordTooltip.findByID | `id` (String) | EUIKeywordTooltip | Returns the EUIKeywordTooltip with the given id
+EUIKeywordTooltip.findByName | `name` (String) | EUIKeywordTooltip | Returns the EUIKeywordTooltip matching the given name. These names are pulled from the `NAMES` property of the keyword that was used to create this tooltip, and should be in lowercase.
+
+# Manually Registering Tooltips
+
+If you only plan to have your keywords rendered with EUI (i.e. via cards made with Fabricate), you can also directly register keywords with EUI in lieu of registering them with Basemod via the following command:
+
+Name | Parameters | Return Value | Description
+--- | --- | --- | ---
+EUI.registerKeywords| `keywords` (Map<String, EUIKeyword>) | ArrayList<EUIKeywordTooltip> | Registers a collection of keywords with EUI. Each entry in the map is given the ID specified by its key, and its value (an EUIKeyword object) contains the text that will be shown to the user.
+EUI.registerKeywords| `handle` (FileHandle) | EUIKeywordTooltip | Returns the EUIKeywordTooltip with the given id
+
+EUIKeyword objects contain the following fields (all Strings):
+- NAME: (Required) The title of the keyword that is shown to the user
+- DESCRIPTION: (Required) The description of the keyword that is shown to the user
+- PAST: If this keyword represents a verb, this should hold the past tense version of its name
+- PLURAL: If this keyword represents a noun, this should hold an EUISmartText dynamic text block with conditions for both the singular and plural forms of this word. Note that a keyword may have both PAST/PRESENT/PROGRESSIVE fields and a PLURAL field
+- PRESENT: If this keyword represents a verb, this should hold the present tense version of its name
+- PROGRESSIVE: If this keyword represents a verb, this should hold the present progressive tense version of its name. If omitted, this will fall back on the PRESENT field
+
+For examples of EUIKeywords, see https://github.com/SevenDayCandle/STS-EUI/blob/master/src/main/resources/localization/extendedui/eng/KeywordStrings.json
 
 # EUITourTooltip
 
@@ -114,4 +133,6 @@ isComplete |  | boolean | Whether the EUITourTooltip attached to this provider c
 
 # Notes
 
-EUITooltips do NOT extend PowerTip. This means that you cannot store EUITooltips in existing lists that check for PowerTip or use them with base game tip rendering methods.
+- EUITooltips do NOT extend PowerTip. This means that you cannot store EUITooltips in existing lists that check for PowerTip or use them with base game tip rendering methods.
+- EUIKeyword do NOT extend the existing keyword objects from the base game or StsLib
+- While the IDs of basegame keyword and keywords directly registered with EUI are language-agnostic (i.e. Vulnerable will always have the same ID regardless what the game's language is set to), the IDs of custom keywords picked up from BaseMod DO vary with language. As such, if you need to reference a specific keyword from a mod that was not registered with EUI, you will need to have multiple checks for each language that mod supports.
