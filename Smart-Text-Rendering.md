@@ -27,7 +27,7 @@ When composing descriptions to be rendered with EUISmartText, you can use the fo
 - `[X]`       Render the icon for the EUITooltip with ID X (See Setting up Tooltips for Icon Rendering for more details)
 - `$X$`       Render the dynamic text block X (See Dynamic Text Blocks for more details)
 - `|`         Render a newline
-- `^`         Render a tab
+- ```         Render a tab
 
 
 # Setting up Tooltips for Icon Rendering
